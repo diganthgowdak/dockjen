@@ -1,10 +1,19 @@
+
 pipeline {
     agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+
+        PATH = "/Users/diganthk/.docker/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
         PYTHON = "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
+
         DOCKER = "/Users/diganthk/.docker/bin/docker"
     }
 
